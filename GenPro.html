@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pix Farin</title>
+ <link rel="stylesheet" href="PortfolioCss.css">
+</head>
+
+<meta charset="utf-8">
+<body>
+
+<header>
+    <hr>
+        <a href="Library.html"><img src="Visuals/Icons/book.png" alt="home", class="header-Icon"></a>
+        <a href="Contact.html"><img src="Visuals/Icons/person.png" alt="home", class="header-Icon "></a>
+        <img src="Visuals/Icons/others.png" alt="home", class="header-Icon ForceSelect">
+    <hr>
+</header>
+
+<div class="center-container">
+<h1 >Title</h1>
+
+  <p>Lorem ipsum</p>
+
+   <img src="Visuals/Project/Splash/GenProSplash.png" alt="GenProSplash", class="projectImage">
+
+<div class="links">
+    <img src="Visuals/Icons/link.png" alt="home", class="projectIcon">
+</div>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+
+<h2>Testable Snipet</h2>
+
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">GenerationProceduraFish</div>
+      </div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/GenPro.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/GenPro.data.br",
+        frameworkUrl: buildUrl + "/GenPro.framework.js.br",
+        codeUrl: buildUrl + "/GenPro.wasm.br",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "GenerationProceduraFish",
+        productVersion: "0.1.0",
+        showBanner: unityShowBanner,
+      };
+
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+  
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+      } else {
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+
+      canvas.style.background = "url('" + buildUrl + "/GenPro.jpg') center / cover";
+      document.querySelector("#unity-loading-bar").style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+              }).then((unityInstance) => {
+                document.querySelector("#unity-loading-bar").style.display = "none";
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
+      document.body.appendChild(script);
+    </script>
+
+
+</div>
+
+<br>
+<br>
+
+<div class="slideshow"> 
+        <img src="Visuals/Project/Splash/GenProSplash.png" alt="" class="projectImageOther">
+        <img src="Visuals/Project/Splash/GenProSplash.png" alt="" class="projectImageOther">
+        <img src="Visuals/Project/Splash/GenProSplash.png" alt="" class="projectImageOther">
+</div>
+
+
+<div class = "footer"> 
+    <ul>
+    <a href="Contact.html"><h2>CONTACT :</h2></a>
+    <li>Email</li>
+    <li>LinkDin</li>
+    <li>Number</li>
+    <li>2026</li>
+    </ul>  
+</div>
+
+</body>
+
+
+</html>
