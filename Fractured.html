@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<head>
+    <title>Pix Farin - Fractured</title>
+    <link rel="stylesheet" href="PortfolioCss.css">
+</head>
+
+<meta charset="utf-8">
+<body>
+
+<script>
+    async function loadIncludes() {
+        try {
+            const headerResponse = await fetch('header.html');
+            const footerResponse = await fetch('Footer.html');
+
+            if (headerResponse.ok) {
+                document.getElementById('header').innerHTML = await headerResponse.text();
+            }
+
+            if (footerResponse.ok) {
+                document.getElementById('footer').innerHTML = await footerResponse.text();
+            }
+        } catch (error) {
+            console.error('Error loading includes:', error);
+        }
+    }
+
+    // Load includes when page is ready
+    document.addEventListener('DOMContentLoaded', loadIncludes);
+</script>
+
+<div id="header"></div>
+
+    <div class="center-container">
+        <h1 >Fractured</h1>
+
+        <p>"Explore the manor of the Montbury family, and dive into your past to understand your relationship with your dead brother. Manipulate your perception of reality and recreate forgotten memories in this narrative deduction game."</p>
+
+        <img src="Visuals/Project/Splash/FracturedSplash.png" alt="FracturedSplashArt", class="projectImage">
+
+        <div class="links">
+            <img src="Visuals/Icons/link.png" alt="home", class="projectIcon">
+            <a href="https://store.steampowered.com/app/4916110/Fractured/"><img src="Visuals/Icons/steam.png" alt="home", class="projectIcon"> </a>
+            <a href="https://www.linkedin.com/company/double-doors-games/posts/"><img src="Visuals/Icons/people.png" alt="home", class="projectIcon"></a>
+        </div>
+
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+
+        <h2>Testable Snipet</h2>
+
+        <img src="Visuals/Project/Splash/FracturedSplash.png" alt="FracturedSplashArt", class="projectImage">
+
+
+    </div>
+
+    <br>
+
+    <br>
+
+    <div class="slideshow">
+        <img src="Visuals/Project/Splash/FracturedSplash.png" alt="" class="projectImageOther">
+        <img src="Visuals/Project/Splash/FracturedSplash.png" alt="" class="projectImageOther">
+        <img src="Visuals/Project/Splash/FracturedSplash.png" alt="" class="projectImageOther">
+    </div>
+
+
+    <div id ="footer"> </div>
+
+</div>
